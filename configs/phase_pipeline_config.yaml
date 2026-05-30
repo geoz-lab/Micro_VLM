@@ -1,0 +1,69 @@
+# Phase-Change Analysis Pipeline Configuration
+
+video:
+  # Set to null to use the native video FPS.
+  # Downsample (e.g., 5) to speed up analysis of long experiments.
+  target_fps: null
+  frame_quality: 90              # JPEG quality for extracted frames (1–100)
+
+detection:
+  # Gaussian smoothing applied to the per-frame brightness signal.
+  # Larger sigma → detect slower/longer transitions; smaller → more sensitive to rapid changes.
+  # Use a smaller sigma to preserve short local transitions (rapid pore-throat events).
+  smoothing_sigma: 2.0
+
+  # Lower threshold to capture subtle local darkening (salt nucleation) and
+  # moderate brightening (partial dry-out). The VLM ensemble filters false positives.
+  slope_threshold: 0.08
+
+  # Allow very short events — individual pore-throat transitions can be < 1 s at 10 fps.
+  min_event_frames: 3
+
+  # Maximum event length. Very long monotone trends (full video drift) are usually
+  # illumination artefacts, not phase changes — cap here.
+  max_event_frames: 10000
+
+  # Tighter merge gap so separate local events are not collapsed into one.
+  merge_gap_frames: 10
+
+  # Spatial grid resolution for the block-level delta heatmap sent to the VLM.
+  block_grid_rows: 8
+  block_grid_cols: 8
+
+contact_sheet:
+  context_frames: 5           # Frames before / after the event window to include
+  max_transition_frames: 8    # How many frames to sample from inside the event
+  tile_width: 280
+  tile_height: 180
+  border_px: 5
+  font_size: 12
+  stats_strip_height: 130     # Height of the brightness plot strip below tiles
+
+classifier:
+  # VLM backend to use: "anthropic" | "openai" | "local"
+  backend: "anthropic"
+
+  # ── Anthropic settings ────────────────────────────────────────────────────
+  # Requires ANTHROPIC_API_KEY environment variable.
+  # claude-haiku-4-5-20251001   → fast & cheap  (recommended for large datasets)
+  # claude-sonnet-4-6            → higher quality
+  anthropic_model: "claude-haiku-4-5-20251001"
+
+  # ── OpenAI settings ───────────────────────────────────────────────────────
+  # Requires OPENAI_API_KEY environment variable.
+  openai_model: "gpt-4o"
+
+  # ── Local Qwen2.5-VL settings ─────────────────────────────────────────────
+  # Requires GPU. Optionally use a fine-tuned checkpoint.
+  local_model_path: "Qwen/Qwen2.5-VL-7B-Instruct"
+  finetuned_path: "./models/qwen_phase_detector"  # Override when fine-tuned
+  use_finetuned: false
+  use_4bit: false                # QLoRA 4-bit quantization for inference
+
+  # Shared generation settings
+  max_new_tokens: 512
+  temperature: 0.1
+
+report:
+  output_dir: "./reports/phase_change"
+  format: "html,json"           # html | json | html,json
