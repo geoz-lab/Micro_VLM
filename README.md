@@ -27,7 +27,8 @@ A two-stage pipeline requires no GPU and no pre-labelled data to get started:
 
 ## Demo
 
-**Input:** `video_input/dry_salt_precipitation.avi` — 65 s · 10 fps · 512 × 377 px
+**Input:** `video_input/dry_salt_precipitation.avi` — 650 frames · 10 fps · 512 × 377 px  
+**Physical time range:** 19 h 10 min → 45 h 17 min (non-uniform time-lapse; real experiment timestamp burned into top-right of each frame)
 
 ### Brightness trajectory
 
@@ -51,17 +52,21 @@ The scientific report also embeds a direct spatial comparison between the paper'
 
 ### Confirmed events (ensemble, σ = 2, slope ≥ 0.08)
 
-| Time | Phase | Δ brightness | Confidence | Agreement |
-|------|-------|-------------|------------|-----------|
-| 14.4–16.2 s | **Brine dry-out** | +4.2 | 71% | Both ✓✓ |
-| 16.9–17.2 s | Salt precipitation | −0.8 | 64% | Anthropic ✓ |
-| 18.2–18.5 s | Salt precipitation | −0.6 | 71% | OpenAI ✓ |
-| 33.4–33.7 s | **Brine dry-out** | +1.7 | 71% | Anthropic ✓ |
-| 36.5–38.1 s | **Salt precipitation** | **−3.9** | **81%** | **Both ✓✓** |
-| 38.6–39.1 s | **Brine dry-out** | +4.2 | 71% | Anthropic ✓ |
-| 45.3–45.5 s | Salt precipitation | −0.4 | 68% | Anthropic ✓ |
-| 49.2–50.4 s | **Brine dry-out** | **+12.3** | **84%** | **Both ✓✓** |
-| 60.7–61.5 s | **Brine dry-out** | +2.0 | 71% | Anthropic ✓ |
+Video frames carry physical experiment timestamps (top-right overlay, format `HH:MM:SS`). The time-lapse is non-uniform: frames 0–450 ≈ 5 s/frame (19h10m–19h48m), frames 450–649 ≈ 10 min/frame (19h48m–45h17m).
+
+| Physical time | Phase | Δ brightness | Confidence | Agreement |
+|--------------|-------|-------------|------------|-----------|
+| ~19h22m | **Brine dry-out** | +4.2 | 71% | Both ✓✓ |
+| ~19h23m | Salt precipitation | −0.8 | 64% | Anthropic ✓ |
+| ~19h24m | Salt precipitation | −0.6 | 71% | OpenAI ✓ |
+| ~19h37m | **Brine dry-out** | +1.7 | 71% | Anthropic ✓ |
+| ~19h40m | **Salt precipitation** | **−3.9** | **81%** | **Both ✓✓** |
+| ~19h41m | **Brine dry-out** | +4.2 | 71% | Anthropic ✓ |
+| ~19h47m | Salt precipitation | −0.4 | 68% | Anthropic ✓ |
+| **~20h27m** | **Brine dry-out** | **+12.3** | **84%** | **Both ✓✓** |
+| ~37h07m | **Brine dry-out** | +2.0 | 71% | Anthropic ✓ |
+
+> The major dry-out event at **~20h27m** matches the paper's reported high-perm dry-out milestone at **t ≈ 20.5 h**.
 
 **Pixel summary:** 65.6% dry-out area · 13.9% precipitation area · heterogeneity H = 0.140
 

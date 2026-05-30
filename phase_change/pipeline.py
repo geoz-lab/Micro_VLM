@@ -33,6 +33,7 @@ from phase_change.frame_detector import compute_frame_brightnesses, run_phase_de
 from phase_change.pixel_analyzer import analyze_event_pixels, compute_area_time_series
 from phase_change.report_generator import generate_report
 from phase_change.scientific_report import generate_scientific_report
+from phase_change.timestamp_reader import all_frame_hours
 from phase_change.vlm_classifier import create_classifier
 from src.frame_extractor import extract_frames
 
@@ -147,7 +148,11 @@ def run_phase_pipeline(
 
     # ── 6. Pixel-level area analysis ─────────────────────────────────────────
     console.print("[6/7] Running pixel-level area analysis…")
-    area_ts = compute_area_time_series(frame_store, subsample=1, show_progress=True)
+    physical_times_h = all_frame_hours(len(frame_store.frames))
+    area_ts = compute_area_time_series(
+        frame_store, subsample=1, show_progress=True,
+        physical_times_h=physical_times_h,
+    )
     pixel_stats_all = analyze_event_pixels(
         frame_store,
         start_frame=0,

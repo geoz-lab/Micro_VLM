@@ -57,10 +57,11 @@ class PixelStats:
 @dataclass
 class AreaTimeSeries:
     """Full-video temporal evolution of phase-change area."""
-    times_s: list[float]
+    times_s: list[float]           # video time in seconds
+    times_h: list[float]           # physical experiment time in hours (from timestamp OCR / calibration)
     dryout_area_pct: list[float]   # cumulative brightened area % vs time
     precip_area_pct: list[float]   # cumulative darkened area % vs time
-    mean_brightness: list[float]   # mean frame brightness vs time (smoothed)
+    mean_brightness: list[float]   # mean frame brightness vs time
     frame_indices: list[int]
 
 
@@ -145,6 +146,7 @@ def compute_area_time_series(
     precip_threshold: float = 8.0,
     subsample: int = 1,
     show_progress: bool = True,
+    physical_times_h: list[float] = None,
 ) -> AreaTimeSeries:
     """
     For every frame (or every subsample-th frame), compute the fraction of
@@ -159,21 +161,23 @@ def compute_area_time_series(
         return AreaTimeSeries([], [], [], [], [])
 
     total_px = float(ref.size)
-    times, dryout, precip, brightness, fidxs = [], [], [], [], []
+    times_s, times_h_out, dryout, precip, brightness, fidxs = [], [], [], [], [], []
 
     for i in tqdm(range(0, n, subsample), desc="Pixel area time series", disable=not show_progress):
         gray = _gray(frame_store, i)
         if gray is None:
             continue
         delta = gray - ref
-        times.append(frame_store.get_timestamp_ms(i) / 1000)
+        times_s.append(frame_store.get_timestamp_ms(i) / 1000)
+        times_h_out.append(physical_times_h[i] if physical_times_h else frame_store.get_timestamp_ms(i) / 3600000)
         dryout.append(float((delta >  dryout_threshold).sum()) / total_px * 100)
         precip.append(float((delta < -precip_threshold).sum()) / total_px * 100)
         brightness.append(float(gray.mean()))
         fidxs.append(i)
 
     return AreaTimeSeries(
-        times_s=times,
+        times_s=times_s,
+        times_h=times_h_out,
         dryout_area_pct=dryout,
         precip_area_pct=precip,
         mean_brightness=brightness,

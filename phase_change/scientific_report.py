@@ -290,33 +290,34 @@ def _plot_statistical_comparison(
                   fontsize=9, fontweight="bold")
     ax1.axis("off")
 
+    from phase_change.timestamp_reader import frame_to_hours
     ax2.set_facecolor("#fafaf8")
-    if area_ts.times_s:
-        ax2.fill_between(area_ts.times_s, area_ts.dryout_area_pct, alpha=0.18, color="#e07b00")
-        ax2.fill_between(area_ts.times_s, area_ts.precip_area_pct, alpha=0.18, color="#1a6fa8")
-        ax2.plot(area_ts.times_s, area_ts.dryout_area_pct,
-                 color="#e07b00", lw=1.8, label="Brine dry-out (%)")
-        ax2.plot(area_ts.times_s, area_ts.precip_area_pct,
-                 color="#1a6fa8", lw=1.8, label="Salt precipitation (%)")
+    th = area_ts.times_h if area_ts.times_h else area_ts.times_s
+    if th:
+        ax2.fill_between(th, area_ts.dryout_area_pct, alpha=0.18, color="#e07b00")
+        ax2.fill_between(th, area_ts.precip_area_pct, alpha=0.18, color="#1a6fa8")
+        ax2.plot(th, area_ts.dryout_area_pct, color="#e07b00", lw=1.8, label="Brine dry-out (%)")
+        ax2.plot(th, area_ts.precip_area_pct, color="#1a6fa8", lw=1.8, label="Salt precipitation (%)")
+        # Shade the window covered by the paper figure
+        ax2.axvspan(19, 26, alpha=0.07, color="#888888", label="Paper Fig. window (19–26 h)")
+        ax2.axvline(20.5, color="#888", lw=1.0, ls=":", alpha=0.7)
+        ymax = max(area_ts.dryout_area_pct + [1])
+        ax2.text(20.55, ymax * 0.5, "20.5 h\nhigh-perm\ndried out",
+                 fontsize=7, color="#555", va="center")
     for ev, vo in zip(events, vlm_outputs):
         pt = getattr(vo, "phase_type", "stable")
         if pt == "stable": continue
         col = phase_col.get(pt, "#aaa")
-        t_mid = (ev.start_ms + ev.end_ms) / 2000
-        ax2.axvline(t_mid, color=col, lw=0.9, ls=":", alpha=0.8)
-        ax2.annotate(pt.replace("_dryout","D").replace("salt_precipitation","S"),
-                     xy=(t_mid, ax2.get_ylim()[1] if ax2.get_ylim()[1] > 0 else 5),
-                     fontsize=6, color=col, ha="center", rotation=90,
-                     xytext=(t_mid, max(area_ts.dryout_area_pct or [5]) * 0.9),
-                     annotation_clip=True)
-    ax2.set_xlabel("Time (s) — video excerpt", fontsize=10)
+        t_mid_h = (frame_to_hours(ev.start_frame) + frame_to_hours(ev.end_frame)) / 2
+        ax2.axvline(t_mid_h, color=col, lw=0.9, ls=":", alpha=0.8)
+    ax2.set_xlabel("Physical experiment time (h)", fontsize=10)
     ax2.set_ylabel("Pixel fraction of frame (%)", fontsize=10)
     ax2.set_title("(B) This study — automated VLM ensemble\n"
-                  "Pixel-level area accumulation curves · dotted lines = confirmed events",
+                  "Physical time axis (19–45 h)  ·  shaded = paper Fig. b window",
                   fontsize=9, fontweight="bold")
-    ax2.legend(fontsize=8, framealpha=0.9)
+    ax2.legend(fontsize=7.5, framealpha=0.9)
     ax2.set_ylim(bottom=0)
-    if area_ts.times_s: ax2.set_xlim(0, max(area_ts.times_s))
+    if th: ax2.set_xlim(min(th), max(th))
     for sp in ["top","right"]: ax2.spines[sp].set_visible(False)
 
     fig.suptitle(
@@ -332,12 +333,13 @@ def _plot_statistical_comparison(
 
 def _plot_comparison_with_paper(area_ts: AreaTimeSeries, events=None, vlm_outputs=None) -> bytes:
     """
-    Three-panel accumulation curve comparison figure.
+    Three-panel accumulation curve comparison using physical experiment time (hours).
 
     Panel A — Zhang et al. manual segmentation (digitized from paper Fig. b):
                dry-out and salt areas (mm²) in high- and low-perm zones.
-    Panel B — This study: automated pixel-area accumulation curves (% of frame).
-    Panel C — Normalised overlay: both datasets scaled to [0, 1] for shape comparison.
+    Panel B — This study: automated pixel-area accumulation curves vs physical hours,
+               showing the overlap window with the paper (19–26 h shaded).
+    Panel C — Normalised shape overlay (both datasets scaled 0–1).
     """
     events      = events      or []
     vlm_outputs = vlm_outputs or []
@@ -376,39 +378,45 @@ def _plot_comparison_with_paper(area_ts: AreaTimeSeries, events=None, vlm_output
     ax1.set_xlim(19, 26.2)
     for sp in ["top", "right"]: ax1.spines[sp].set_visible(False)
 
-    # ── Panel B: This study ───────────────────────────────────────────────────
+    # ── Panel B: This study — physical hours x-axis ───────────────────────────
+    from phase_change.timestamp_reader import frame_to_hours as _f2h
     ax2.set_facecolor("#fafaf8")
     phase_colors = {"brine_dryout": "#e07b00", "salt_precipitation": "#1a6fa8",
                     "mixed": "#8b3fbf", "stable": "#cccccc"}
-    if area_ts.times_s:
-        ax2.fill_between(area_ts.times_s, area_ts.dryout_area_pct,
-                         alpha=0.18, color="#e07b00")
-        ax2.fill_between(area_ts.times_s, area_ts.precip_area_pct,
-                         alpha=0.18, color="#1a6fa8")
-        ax2.plot(area_ts.times_s, area_ts.dryout_area_pct,
+    th = area_ts.times_h if area_ts.times_h else area_ts.times_s
+    if th:
+        ax2.fill_between(th, area_ts.dryout_area_pct, alpha=0.18, color="#e07b00")
+        ax2.fill_between(th, area_ts.precip_area_pct, alpha=0.18, color="#1a6fa8")
+        ax2.plot(th, area_ts.dryout_area_pct,
                  color="#e07b00", linewidth=1.8, label="Brine dry-out area (%)")
-        ax2.plot(area_ts.times_s, area_ts.precip_area_pct,
+        ax2.plot(th, area_ts.precip_area_pct,
                  color="#1a6fa8", linewidth=1.8, label="Salt precipitation area (%)")
+        # Shade paper overlap window and mark key milestone
+        ax2.axvspan(19, 26, alpha=0.07, color="#888", label="Paper Fig. b window (19–26 h)")
+        ax2.axvline(20.5, color="#888", lw=1.0, ls=":", alpha=0.7)
+        ymax = max(area_ts.dryout_area_pct + [1])
+        ax2.text(20.6, ymax * 0.5, "20.5 h\nhigh-perm\ndried out",
+                 fontsize=7, color="#555", va="center")
 
-    # Annotate confirmed VLM events
-    for ev, vo in zip(events, vlm_outputs):
+    # Mark VLM-confirmed events with physical time
+    for ev, vo in zip(events or [], vlm_outputs or []):
         pt = getattr(vo, "phase_type", "stable")
-        if pt == "stable":
-            continue
+        if pt == "stable": continue
         col = phase_colors.get(pt, "#888")
-        t_mid = (ev.start_ms + ev.end_ms) / 2000
-        ax2.axvline(t_mid, color=col, linewidth=0.8, linestyle=":", alpha=0.7)
+        t_h = (_f2h(ev.start_frame) + _f2h(ev.end_frame)) / 2
+        ax2.axvline(t_h, color=col, linewidth=0.8, linestyle=":", alpha=0.7)
 
-    ax2.set_xlabel("Time (s) — video excerpt", fontsize=10)
+    ax2.set_xlabel("Physical experiment time (h)", fontsize=10)
     ax2.set_ylabel("Pixel fraction of frame (%)", fontsize=10)
-    ax2.set_title("(B)  This study\nAutomated VLM ensemble", fontsize=10, fontweight="bold")
+    ax2.set_title("(B)  This study — physical time axis\n"
+                  "Full range 19–45 h  ·  shaded = paper Fig. b window",
+                  fontsize=10, fontweight="bold")
     ax2.legend(fontsize=7.5, framealpha=0.92, loc="upper left")
     ax2.set_ylim(bottom=0)
-    if area_ts.times_s:
-        ax2.set_xlim(0, max(area_ts.times_s))
+    if th: ax2.set_xlim(min(th), max(th))
     for sp in ["top", "right"]: ax2.spines[sp].set_visible(False)
 
-    # ── Panel C: Normalised overlay ───────────────────────────────────────────
+    # ── Panel C: Normalised overlay — paper 19–26 h vs this study 19–26 h ────
     ax3.set_facecolor("#fafaf8")
 
     def _norm(arr):
@@ -416,29 +424,34 @@ def _plot_comparison_with_paper(area_ts: AreaTimeSeries, events=None, vlm_output
         mn, mx = a.min(), a.max()
         return (a - mn) / (mx - mn + 1e-9)
 
-    # Paper: use total dry-out (sum of both zones) and salt
+    # Paper: total area (both zones) normalised within 19–26 h
     paper_t    = np.array(_PAPER_TIMES_H)
     paper_do   = np.array(_PAPER_DATA["dryout_highperm"]) + np.array(_PAPER_DATA["dryout_lowperm"])
     paper_salt = np.array(_PAPER_DATA["salt_highperm"])   + np.array(_PAPER_DATA["salt_lowperm"])
-    # Normalise paper time to [0,1]
-    pt_norm = (paper_t - paper_t.min()) / (paper_t.max() - paper_t.min())
+    pt_norm = (paper_t - 19.0) / (26.0 - 19.0)   # 0=19h, 1=26h
 
-    ax3.plot(pt_norm, _norm(paper_do),   "o-",  color="#1a90d9", markersize=3,
-             linewidth=1.4, label="Dry-out — Zhang et al.")
-    ax3.plot(pt_norm, _norm(paper_salt), "^-",  color="#d4a017", markersize=3,
-             linewidth=1.4, label="Salt — Zhang et al.")
+    ax3.plot(pt_norm, _norm(paper_do),   "o-",  color="#1a90d9", ms=3, lw=1.4,
+             label="Dry-out — Zhang et al. (19–26 h)")
+    ax3.plot(pt_norm, _norm(paper_salt), "^-",  color="#d4a017", ms=3, lw=1.4,
+             label="Salt — Zhang et al. (19–26 h)")
 
-    if area_ts.times_s:
-        ts_arr = np.array(area_ts.times_s)
-        ts_norm = (ts_arr - ts_arr.min()) / (ts_arr.max() - ts_arr.min() + 1e-9)
-        ax3.plot(ts_norm, _norm(area_ts.dryout_area_pct), "-",
-                 color="#e07b00", linewidth=1.8, label="Dry-out — this study")
-        ax3.plot(ts_norm, _norm(area_ts.precip_area_pct), "-",
-                 color="#5599cc", linewidth=1.8, label="Salt — this study")
+    # This study: restrict to the same 19–26 h window for fair shape comparison
+    if th:
+        th_arr  = np.array(th)
+        mask_26 = (th_arr >= 19.0) & (th_arr <= 26.0)
+        if mask_26.sum() > 2:
+            th_win   = (th_arr[mask_26] - 19.0) / (26.0 - 19.0)
+            do_win   = np.array(area_ts.dryout_area_pct)[mask_26]
+            pr_win   = np.array(area_ts.precip_area_pct)[mask_26]
+            ax3.plot(th_win, _norm(do_win), "-", color="#e07b00", lw=1.8,
+                     label="Dry-out — this study (19–26 h)")
+            ax3.plot(th_win, _norm(pr_win), "-", color="#5599cc", lw=1.8,
+                     label="Salt — this study (19–26 h)")
 
-    ax3.set_xlabel("Normalised time (0 = start, 1 = end)", fontsize=10)
-    ax3.set_ylabel("Normalised accumulated area (0–1)", fontsize=10)
-    ax3.set_title("(C)  Shape comparison\n(both datasets normalised)", fontsize=10, fontweight="bold")
+    ax3.set_xlabel("Normalised time within 19–26 h window  (0 = 19 h, 1 = 26 h)", fontsize=9)
+    ax3.set_ylabel("Normalised area (0–1)", fontsize=10)
+    ax3.set_title("(C)  Shape comparison — overlapping window only\n"
+                  "Both datasets normalised within 19–26 h", fontsize=10, fontweight="bold")
     ax3.legend(fontsize=7.5, framealpha=0.92)
     ax3.set_xlim(0, 1)
     ax3.set_ylim(-0.05, 1.1)
@@ -489,13 +502,13 @@ def generate_scientific_report(
     n_precip  = sum(1 for _, vo, _ in confirmed if vo.phase_type == "salt_precipitation")
     n_mixed   = sum(1 for _, vo, _ in confirmed if vo.phase_type == "mixed")
 
-    # Peak dry-out rate (maximum slope of dryout_area_pct / dt)
+    # Peak dry-out rate in %/h using physical time axis
+    th_arr = np.array(area_ts.times_h if area_ts.times_h else area_ts.times_s)
     if len(area_ts.dryout_area_pct) > 1:
         dryout_arr = np.array(area_ts.dryout_area_pct)
-        time_arr   = np.array(area_ts.times_s)
-        slopes_do  = np.gradient(dryout_arr, time_arr)
+        slopes_do  = np.gradient(dryout_arr, th_arr)
         peak_rate  = float(slopes_do.max())
-        peak_rate_t= float(time_arr[np.argmax(slopes_do)])
+        peak_rate_t= float(th_arr[np.argmax(slopes_do)])
     else:
         peak_rate, peak_rate_t = 0.0, 0.0
 
@@ -503,6 +516,11 @@ def generate_scientific_report(
     final_precip_pct = area_ts.precip_area_pct[-1]  if area_ts.precip_area_pct  else 0.0
 
     # ── Build figures ─────────────────────────────────────────────────────────
+    # Map events from video-ms to physical hours using area_ts interpolation
+    from phase_change.timestamp_reader import frame_to_hours
+    def _ev_h(ev):
+        return frame_to_hours(ev.start_frame), frame_to_hours(ev.end_frame)
+
     fig_comparison_png = _plot_comparison_with_paper(area_ts, events, vlm_outputs)
 
     fig_state_png = None
