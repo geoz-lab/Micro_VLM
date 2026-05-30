@@ -19,6 +19,9 @@ A two-stage pipeline requires no GPU and no pre-labelled data to get started:
 |-------|-----------|------------------|
 | Brine dry-out | Grey pores → bright/white (air fills pores) | Sustained ↑ |
 | Salt precipitation | Dark patches appearing (halite crystals) | Sustained ↓ |
+| Mixed | Both occurring simultaneously in different pore locations | Variable |
+
+> **Note:** Within a single video frame, brine dry-out and salt precipitation can occur concurrently at different spatial locations. The pipeline detects both the global brightness trend (Stage 1) and the spatial distribution per block (Stage 2 VLM), capturing co-occurring phase transitions as a `mixed` classification.
 
 ---
 
@@ -42,7 +45,9 @@ A two-stage pipeline requires no GPU and no pre-labelled data to get started:
 
 *(A) Zhang et al. manual segmentation — dry-out and salt areas (mm²) in high- and low-perm zones.
 (B) This study — automated pixel-area accumulation (% of frame).
-(C) Normalised shape comparison — both datasets show the same sigmoidal growth pattern.*
+(C) Normalised shape comparison — both datasets show the same sigmoidal growth pattern consistent with capillary-dominated invasion.*
+
+The scientific report also embeds a direct spatial comparison between the paper's initial/final segmented states (`data/paper_figures/initial_state.tif`, `final_state.tif`) and the pipeline's spatial brightness delta map, plus a side-by-side of the published area chart (`statitical_analysis.png`) against the automated accumulation curves.
 
 ### Confirmed events (ensemble, σ = 2, slope ≥ 0.08)
 
@@ -92,11 +97,6 @@ python phase_main.py --backend openai
 
 # Your own video
 python phase_main.py --ensemble --video video_input/my_experiment.avi
-
-# Embed paper figures in the comparison section of the scientific report
-python phase_main.py --ensemble \
-    --paper-seg-fig   data/paper_figures/segmentation.png \
-    --paper-quant-fig data/paper_figures/quantitative.png
 
 # Tune sensitivity (lower slope = more events detected)
 python phase_main.py --ensemble --sigma 2 --slope 0.05 --min-frames 3

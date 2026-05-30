@@ -53,8 +53,6 @@ def run_phase_pipeline(
     work_dir: Optional[str] = None,
     keep_frames: bool = False,
     ensemble: bool = False,
-    paper_seg_fig: Optional[str] = None,    # path to segmentation figure image
-    paper_quant_fig: Optional[str] = None,  # path to quantitative chart image
 ) -> dict:
     cfg = config or load_config(config_path)
 
@@ -174,9 +172,8 @@ def run_phase_pipeline(
         formats=_parse_formats(cfg),
     )
 
-    # Scientific report
-    paper_seg_bytes   = _read_bytes(paper_seg_fig)
-    paper_quant_bytes = _read_bytes(paper_quant_fig)
+    # Auto-detect paper figures from data/paper_figures/
+    _pf = "data/paper_figures"
     sci_path = generate_scientific_report(
         video_meta=frame_store.video_meta,
         frame_store=frame_store,
@@ -188,8 +185,9 @@ def run_phase_pipeline(
         area_ts=area_ts,
         output_dir=report_dir,
         backends_used=backends_used,
-        paper_seg_fig_bytes=paper_seg_bytes,
-        paper_quant_fig_bytes=paper_quant_bytes,
+        paper_initial_bytes=_read_bytes(os.path.join(_pf, "initial_state.tif")),
+        paper_final_bytes=_read_bytes(os.path.join(_pf, "final_state.tif")),
+        paper_stat_bytes=_read_bytes(os.path.join(_pf, "statitical_analysis.png")),
     )
     report_paths["scientific"] = sci_path
 

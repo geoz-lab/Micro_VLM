@@ -55,16 +55,8 @@ def parse_args():
     p.add_argument("--keep-frames", action="store_true")
     p.add_argument("--format",
                    choices=["html", "json", "html,json"], default=None)
-    # Paper figure comparison
-    p.add_argument("--paper-seg-fig",
-                   default=None,
-                   metavar="PATH",
-                   help="Path to your paper's pore-scale segmentation figure image "
-                        "(PNG/JPG) for embedding in the comparison section.")
-    p.add_argument("--paper-quant-fig",
-                   default=None,
-                   metavar="PATH",
-                   help="Path to your paper's quantitative area chart image.")
+    # Paper figures are auto-detected from data/paper_figures/:
+    #   initial_state.tif, final_state.tif, statitical_analysis.png
     return p.parse_args()
 
 
@@ -89,8 +81,6 @@ def main():
         work_dir=args.work_dir,
         keep_frames=args.keep_frames,
         ensemble=args.ensemble,
-        paper_seg_fig=args.paper_seg_fig,
-        paper_quant_fig=args.paper_quant_fig,
     )
 
     n = len(result["events"])

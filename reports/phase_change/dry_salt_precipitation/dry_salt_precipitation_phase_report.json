@@ -8,11 +8,11 @@
   },
   "summary": {
     "total_events": 52,
-    "n_brine_dryout": 8,
+    "n_brine_dryout": 7,
     "n_salt_precipitation": 5,
     "n_mixed": 0,
     "vlm_backend": "anthropic, openai",
-    "generated_at": "2026-05-29 18:11:12"
+    "generated_at": "2026-05-29 21:56:20"
   },
   "events": [
     {
@@ -20,9 +20,9 @@
       "detector_phase_type": "mixed",
       "vlm_phase_type": "stable",
       "confidence": 0.69,
-      "spatial_description": "entire field of view",
+      "spatial_description": "uniform across all porous regions",
       "completeness_pct": 25.0,
-      "reason": "ANTHROPIC: Minimal brightness change (-0.5/255, change score 0.017) with uniform grey appearance across all frames indicates no significant phase transition occurring during the 1.0 s window. | OPENAI: Both brightening and darkening are observed, indicating simultaneous brine dry-out and salt precipitation.",
+      "reason": "OPENAI: Both brightening and darkening are observed, indicating simultaneous brine dry-out and salt precipitation. | ANTHROPIC: Brightness change of \u22120.5 (171.0\u2192170.5) with negligible change score 0.017 indicates no significant phase transition; images show consistent grey brine-filled pores throughout all frames with no progressive brightening (dryout) or dark spot emergence (precipitation).",
       "start_frame": 9,
       "end_frame": 19,
       "start_ms": 900.0,
@@ -30,16 +30,16 @@
       "duration_ms": 1000.0,
       "brightness_delta": -0.5128609640660784,
       "change_score": 0.01709536546886928,
-      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_w_m2n7qk/sheets/phase_event_0000.jpg"
+      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_l1rcmu9p/sheets/phase_event_0000.jpg"
     },
     {
       "idx": 1,
       "detector_phase_type": "brine_dryout",
       "vlm_phase_type": "stable",
       "confidence": 0.69,
-      "spatial_description": "entire sample uniformly light grey",
-      "completeness_pct": 30.0,
-      "reason": "ANTHROPIC: Minimal brightness change (+1.6 units, change score 0.054) with no visible darkening or progressive brightening suggests no active phase transition despite initial brine_dryout label. | OPENAI: Progressive brightening indicates brine evaporation in the central region.",
+      "spatial_description": "uniform across all regions",
+      "completeness_pct": 40.0,
+      "reason": "OPENAI: Progressive brightening across the entire frame indicates brine evaporation. | ANTHROPIC: Brightness increase of only +1.6 (0.6% change) over 7 frames with change score 0.054 indicates instrumental drift or minor noise rather than meaningful phase transition; no visible darkening, whitening, or crystalline features evident across frames.",
       "start_frame": 23,
       "end_frame": 29,
       "start_ms": 2300.0,
@@ -47,16 +47,16 @@
       "duration_ms": 600.0,
       "brightness_delta": 1.6195305146990506,
       "change_score": 0.05398435048996835,
-      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_w_m2n7qk/sheets/phase_event_0001.jpg"
+      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_l1rcmu9p/sheets/phase_event_0001.jpg"
     },
     {
       "idx": 2,
       "detector_phase_type": "mixed",
       "vlm_phase_type": "stable",
       "confidence": 0.69,
-      "spatial_description": "uniform across all regions",
-      "completeness_pct": 25.0,
-      "reason": "ANTHROPIC: Negligible brightness change (\u22120.3/255, \u0394 < 0.2%), no visible darkening or brightening progression, and minimal change score (0.011) indicate no significant phase transition occurred during the transition window. | OPENAI: Both brightening and darkening are observed, indicating simultaneous brine dry-out and salt precipitation.",
+      "spatial_description": "entire core section",
+      "completeness_pct": 30.0,
+      "reason": "OPENAI: Both brightening and darkening are observed, indicating simultaneous brine dry-out and salt precipitation. | ANTHROPIC: Negligible brightness change (-0.3/255, -0.18%) and no visible darkening or brightening patterns across transition window indicate no significant phase change occurring.",
       "start_frame": 36,
       "end_frame": 44,
       "start_ms": 3600.0,
@@ -64,16 +64,16 @@
       "duration_ms": 800.0,
       "brightness_delta": -0.33415408637256405,
       "change_score": 0.011138469545752134,
-      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_w_m2n7qk/sheets/phase_event_0002.jpg"
+      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_l1rcmu9p/sheets/phase_event_0002.jpg"
     },
     {
       "idx": 3,
       "detector_phase_type": "brine_dryout",
       "vlm_phase_type": "stable",
-      "confidence": 0.69,
-      "spatial_description": "entire field of view",
-      "completeness_pct": 40.0,
-      "reason": "ANTHROPIC: Minimal brightness change (+1.1/255, change score 0.036) with no visible darkening or brightening patterns across the transition window indicates no significant phase change is occurring. | OPENAI: Progressive brightening indicates brine evaporation in the central region.",
+      "confidence": 0.712,
+      "spatial_description": "entire image",
+      "completeness_pct": 45.0,
+      "reason": "OPENAI: Progressive brightening indicates brine evaporation and air filling the pores. | ANTHROPIC: Brightness change of +1.1 (0.43% of scale) over 0.6s with change score 0.036 is within noise margins; no visible grey-to-white progressions or dark precipitate patches; frames remain visually identical throughout the sequence.",
       "start_frame": 53,
       "end_frame": 59,
       "start_ms": 5300.0,
@@ -81,16 +81,16 @@
       "duration_ms": 600.0,
       "brightness_delta": 1.073552569532751,
       "change_score": 0.0357850856510917,
-      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_w_m2n7qk/sheets/phase_event_0003.jpg"
+      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_l1rcmu9p/sheets/phase_event_0003.jpg"
     },
     {
       "idx": 4,
       "detector_phase_type": "brine_dryout",
-      "vlm_phase_type": "brine_dryout",
-      "confidence": 0.675,
-      "spatial_description": "central region",
+      "vlm_phase_type": "stable",
+      "confidence": 0.69,
+      "spatial_description": "entire frame uniform",
       "completeness_pct": 40.0,
-      "reason": "ANTHROPIC: Brightness increase of +3.0 (1.2% change) with low change score (0.101) and minimal visual darkening or lightening across all frames indicates normal experimental baseline conditions rather than active phase transition. | OPENAI: Progressive brightening indicates brine evaporation in the central region.",
+      "reason": "OPENAI: Progressive brightening indicates brine evaporation in the central region. | ANTHROPIC: Brightness change of +3.0 (1.2% of dynamic range) with change score 0.101 is within experimental noise; no visible progressive brightening or darkening consistent with phase transition.",
       "start_frame": 65,
       "end_frame": 71,
       "start_ms": 6500.0,
@@ -98,16 +98,16 @@
       "duration_ms": 600.0,
       "brightness_delta": 3.030262389188323,
       "change_score": 0.10100874630627743,
-      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_w_m2n7qk/sheets/phase_event_0004.jpg"
+      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_l1rcmu9p/sheets/phase_event_0004.jpg"
     },
     {
       "idx": 5,
       "detector_phase_type": "mixed",
       "vlm_phase_type": "stable",
       "confidence": 0.712,
-      "spatial_description": "entire field of view",
-      "completeness_pct": 25.0,
-      "reason": "ANTHROPIC: No significant visual change across transition window; brightness delta of 0.0 and change score of 0.001 indicate stable conditions with no brine dry-out or salt precipitation occurring. | OPENAI: Both brightening and dark spots are visible, indicating simultaneous brine dry-out and salt precipitation.",
+      "spatial_description": "entire sample domain",
+      "completeness_pct": 5.0,
+      "reason": "OPENAI: Both brightening and dark spots are visible, indicating simultaneous brine dry-out and salt precipitation. | ANTHROPIC: Mean brightness remains constant (175.0 \u2192 175.0), change score is negligible (0.001), and visual inspection shows no progressive brightening, darkening, or salt crystal emergence across the 0.9 s transition window.",
       "start_frame": 73,
       "end_frame": 82,
       "start_ms": 7300.0,
@@ -115,7 +115,7 @@
       "duration_ms": 900.0,
       "brightness_delta": 0.02798591622538993,
       "change_score": 0.0009328638741796642,
-      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_w_m2n7qk/sheets/phase_event_0005.jpg"
+      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_l1rcmu9p/sheets/phase_event_0005.jpg"
     },
     {
       "idx": 6,
@@ -124,7 +124,7 @@
       "confidence": 0.69,
       "spatial_description": "entire field of view",
       "completeness_pct": 40.0,
-      "reason": "ANTHROPIC: Brightness change of only +1.3 across 11 frames with change score 0.044 is negligible noise; no visible progression of drying or precipitation in any region. | OPENAI: Progressive brightening indicates brine evaporation in the central region.",
+      "reason": "OPENAI: Progressive brightening indicates brine evaporation in the central region. | ANTHROPIC: Brightness change of only +1.3 (0.5% of 255-scale) with change score 0.044 indicates no significant phase transition; the system remains in stable equilibrium with minimal visual evolution across the 1.0s window.",
       "start_frame": 89,
       "end_frame": 99,
       "start_ms": 8900.0,
@@ -132,16 +132,16 @@
       "duration_ms": 1000.0,
       "brightness_delta": 1.3256967327003224,
       "change_score": 0.044189891090010744,
-      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_w_m2n7qk/sheets/phase_event_0006.jpg"
+      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_l1rcmu9p/sheets/phase_event_0006.jpg"
     },
     {
       "idx": 7,
       "detector_phase_type": "mixed",
       "vlm_phase_type": "stable",
-      "confidence": 0.712,
-      "spatial_description": "entire field of view",
-      "completeness_pct": 20.0,
-      "reason": "OPENAI: Both brightening and dark spots are visible, indicating simultaneous brine dry-out and salt precipitation. | ANTHROPIC: Minimal brightness change (+0.6/255, change score 0.019) with no visible darkening or progressive brightening across the transition window indicates no active phase change occurring.",
+      "confidence": 0.69,
+      "spatial_description": "entire sample domain",
+      "completeness_pct": 30.0,
+      "reason": "OPENAI: Both brightening and dark spots are visible, indicating simultaneous brine dry-out and salt precipitation. | ANTHROPIC: Minimal brightness change (+0.6/255, \u0394=0.019), no visible darkening from salt precipitation, no progressive greyscale-to-white transition indicative of brine dry-out; sample remains in equilibrium state.",
       "start_frame": 101,
       "end_frame": 116,
       "start_ms": 10100.0,
@@ -149,16 +149,16 @@
       "duration_ms": 1500.0,
       "brightness_delta": 0.5775431652606642,
       "change_score": 0.01925143884202214,
-      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_w_m2n7qk/sheets/phase_event_0007.jpg"
+      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_l1rcmu9p/sheets/phase_event_0007.jpg"
     },
     {
       "idx": 8,
       "detector_phase_type": "brine_dryout",
       "vlm_phase_type": "stable",
-      "confidence": 0.69,
+      "confidence": 0.712,
       "spatial_description": "entire field of view",
       "completeness_pct": 40.0,
-      "reason": "OPENAI: Progressive brightening indicates brine evaporation in the central region. | ANTHROPIC: Brightness change of +0.4 over 0.2s with change score 0.013 is negligible instrumental noise; no visual darkening/brightening patterns consistent with phase transition observed across transition frames.",
+      "reason": "OPENAI: Progressive brightening indicates brine evaporation in the central region. | ANTHROPIC: Brightness change of +0.4 (0.2% of dynamic range) over 0.2s with change score 0.013 is negligible noise; no progressive brightening or darkening pattern visible in transition frames compared to before/after contexts.",
       "start_frame": 120,
       "end_frame": 122,
       "start_ms": 12000.0,
@@ -166,16 +166,16 @@
       "duration_ms": 200.0,
       "brightness_delta": 0.3867738971239021,
       "change_score": 0.012892463237463403,
-      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_w_m2n7qk/sheets/phase_event_0008.jpg"
+      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_l1rcmu9p/sheets/phase_event_0008.jpg"
     },
     {
       "idx": 9,
       "detector_phase_type": "salt_precipitation",
       "vlm_phase_type": "stable",
       "confidence": 0.69,
-      "spatial_description": "entire frame, distributed salt deposits",
-      "completeness_pct": 42.5,
-      "reason": "ANTHROPIC: Minimal brightness change (-1.3/255, 0.045 score) across 8 frames with no clear darkening or brightening trend indicates stable state with pre-existing salt precipitation already complete. | OPENAI: Dark spots are emerging in the central region, indicating salt crystallization.",
+      "spatial_description": "entire field of view",
+      "completeness_pct": 35.0,
+      "reason": "OPENAI: Dark spots emerge in the central region, indicating salt crystallization. | ANTHROPIC: Minimal brightness change (\u0394 = -1.3, change score 0.045) across all frames with consistent grey-white pore texture throughout; no clear darkening patches or brightening progression indicative of phase transition.",
       "start_frame": 125,
       "end_frame": 132,
       "start_ms": 12500.0,
@@ -183,7 +183,7 @@
       "duration_ms": 700.0,
       "brightness_delta": -1.3426462376392294,
       "change_score": 0.044754874587974315,
-      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_w_m2n7qk/sheets/phase_event_0009.jpg"
+      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_l1rcmu9p/sheets/phase_event_0009.jpg"
     },
     {
       "idx": 10,
@@ -191,8 +191,8 @@
       "vlm_phase_type": "stable",
       "confidence": 0.69,
       "spatial_description": "entire field of view",
-      "completeness_pct": 42.5,
-      "reason": "ANTHROPIC: Minimal brightness change (-1.6/255, 0.052 score) with stable grey brine-filled pores and white precipitate structure throughout all frames indicates no significant phase transition occurring. | OPENAI: Dark spots emerge in the central region, indicating salt crystallization.",
+      "completeness_pct": 35.0,
+      "reason": "OPENAI: Dark spots emerge in the central region, indicating salt crystallization. | ANTHROPIC: Minimal brightness change (-1.6 units, change score 0.052) with no visible darkening patches or brightening regions across all 9 transition frames; detector label conflicts with observed visual stability.",
       "start_frame": 138,
       "end_frame": 146,
       "start_ms": 13800.0,
@@ -200,7 +200,7 @@
       "duration_ms": 800.0,
       "brightness_delta": -1.5741120085532714,
       "change_score": 0.05247040028510905,
-      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_w_m2n7qk/sheets/phase_event_0010.jpg"
+      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_l1rcmu9p/sheets/phase_event_0010.jpg"
     },
     {
       "idx": 11,
@@ -209,7 +209,7 @@
       "confidence": 0.712,
       "spatial_description": "central region",
       "completeness_pct": 42.5,
-      "reason": "OPENAI: Progressive brightening indicates brine evaporation and air filling the pores. | ANTHROPIC: Brightness change of +4.2 (0.140 score) is below meaningful threshold; frames show consistent grey brine-filled pores with stable white air-filled regions\u2014no progressive brightening or dark precipitation spots visible across the 1.8s window.",
+      "reason": "OPENAI: Progressive brightening indicates brine evaporation and air filling the pores. | ANTHROPIC: Mean brightness increase of only +4.2 (2.4% of dynamic range) with change score 0.140 is below detection threshold; visual inspection shows no progressive brightening across transition window, white deposit remains static throughout all frames.",
       "start_frame": 148,
       "end_frame": 166,
       "start_ms": 14800.0,
@@ -217,7 +217,7 @@
       "duration_ms": 1800.0,
       "brightness_delta": 4.185687209700632,
       "change_score": 0.13952290699002107,
-      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_w_m2n7qk/sheets/phase_event_0011.jpg"
+      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_l1rcmu9p/sheets/phase_event_0011.jpg"
     },
     {
       "idx": 12,
@@ -226,7 +226,7 @@
       "confidence": 0.637,
       "spatial_description": "central region",
       "completeness_pct": 37.5,
-      "reason": "OPENAI: Dark spots emerge in the central region, indicating salt crystallization. | ANTHROPIC: Brightness change of only -0.8 over 0.3s with change score of 0.027 is negligible; the detector's salt_precipitation label is contradicted by the minimal darkening and visual consistency across all transition frames showing no visible dark spots or crystalline deposits emerging.",
+      "reason": "OPENAI: Dark spots emerge in the central region, indicating salt crystallization. | ANTHROPIC: Brightness change of \u22120.8 over 0.3 s with very low change score (0.027) indicates minimal actual phase transition; visual inspection shows no clear darkening or brightening progression typical of salt precipitation or brine dryout.",
       "start_frame": 168,
       "end_frame": 171,
       "start_ms": 16800.0,
@@ -234,7 +234,7 @@
       "duration_ms": 300.0,
       "brightness_delta": -0.8069185549785516,
       "change_score": 0.02689728516595172,
-      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_w_m2n7qk/sheets/phase_event_0012.jpg"
+      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_l1rcmu9p/sheets/phase_event_0012.jpg"
     },
     {
       "idx": 13,
@@ -243,7 +243,7 @@
       "confidence": 0.712,
       "spatial_description": "entire field of view",
       "completeness_pct": 30.0,
-      "reason": "ANTHROPIC: Brightness change of +1.2 (0.47% increase) over 0.5s with change score 0.039 is within measurement noise; no visual brightening trend or darkening patches evident across the transition window. | OPENAI: Progressive brightening indicates brine evaporation in the central region.",
+      "reason": "OPENAI: Progressive brightening in the central region indicates brine evaporation. | ANTHROPIC: Brightness change of +1.2 (0.47% of range) with change score 0.039 is within instrumental noise; no visible transition in frames across the 0.5s window.",
       "start_frame": 173,
       "end_frame": 178,
       "start_ms": 17300.0,
@@ -251,7 +251,7 @@
       "duration_ms": 500.0,
       "brightness_delta": 1.1578944949798995,
       "change_score": 0.03859648316599665,
-      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_w_m2n7qk/sheets/phase_event_0013.jpg"
+      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_l1rcmu9p/sheets/phase_event_0013.jpg"
     },
     {
       "idx": 14,
@@ -259,8 +259,8 @@
       "vlm_phase_type": "salt_precipitation",
       "confidence": 0.712,
       "spatial_description": "central region",
-      "completeness_pct": 40.0,
-      "reason": "ANTHROPIC: Brightness change of -0.6 over 0.3 s is negligible (0.2% change); no visible darkening or brightening patterns in transition frames; white precipitate region remains stable and unchanged. | OPENAI: Dark spots emerge in the central region, indicating salt crystallization.",
+      "completeness_pct": 42.5,
+      "reason": "OPENAI: Dark spots emerge in the central region, indicating salt crystallization. | ANTHROPIC: Minimal brightness change (-0.6/255, \u0394 -0.3%) with very low change score (0.019) indicates no significant phase transition\u2014the bright pore region remains consistently illuminated throughout the 0.3s window.",
       "start_frame": 185,
       "end_frame": 188,
       "start_ms": 18500.0,
@@ -268,7 +268,7 @@
       "duration_ms": 300.0,
       "brightness_delta": -0.5671813162594788,
       "change_score": 0.01890604387531596,
-      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_w_m2n7qk/sheets/phase_event_0014.jpg"
+      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_l1rcmu9p/sheets/phase_event_0014.jpg"
     },
     {
       "idx": 15,
@@ -277,7 +277,7 @@
       "confidence": 0.712,
       "spatial_description": "entire field of view",
       "completeness_pct": 10.0,
-      "reason": "OPENAI: The frames show a slight brightening in the central region, indicating brine evaporation. | ANTHROPIC: Negligible brightness change (+0.2/255, \u0394 \u2248 0.1%) with very low change score (0.007) indicates no meaningful phase transition; brine-filled pores remain visually stable throughout the 0.2 s window.",
+      "reason": "OPENAI: The frames show a slight brightening in the central region, indicating brine evaporation. | ANTHROPIC: Negligible brightness change (+0.2/255, \u0394 \u2248 0.1%) with extremely low change score (0.007) indicates no meaningful phase transition\u2014brine-filled regions remain grey and stable throughout the window.",
       "start_frame": 198,
       "end_frame": 200,
       "start_ms": 19800.0,
@@ -285,16 +285,16 @@
       "duration_ms": 200.0,
       "brightness_delta": 0.1996326384669942,
       "change_score": 0.006654421282233139,
-      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_w_m2n7qk/sheets/phase_event_0015.jpg"
+      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_l1rcmu9p/sheets/phase_event_0015.jpg"
     },
     {
       "idx": 16,
       "detector_phase_type": "salt_precipitation",
       "vlm_phase_type": "stable",
-      "confidence": 0.712,
-      "spatial_description": "entire core domain",
+      "confidence": 0.69,
+      "spatial_description": "entire field of view",
       "completeness_pct": 40.0,
-      "reason": "ANTHROPIC: Minimal brightness change (-1.0 over 255 scale, \u0394=-0.39%), no visible darkening or brightening patterns, and negligible change score (0.033) indicate no significant phase transition occurring during this 0.4s window. | OPENAI: Dark spots emerge in the central region, indicating salt crystallization.",
+      "reason": "OPENAI: Dark spots emerge in the central region, indicating salt crystallization. | ANTHROPIC: Minimal brightness change (-1.0 over 178.3 baseline, \u0394 -0.56%) with very low change score (0.033) indicates no significant phase transition; brine-filled pores remain visually stable throughout the 0.4s window.",
       "start_frame": 203,
       "end_frame": 207,
       "start_ms": 20300.0,
@@ -302,16 +302,16 @@
       "duration_ms": 400.0,
       "brightness_delta": -1.0019249343459933,
       "change_score": 0.03339749781153311,
-      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_w_m2n7qk/sheets/phase_event_0016.jpg"
+      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_l1rcmu9p/sheets/phase_event_0016.jpg"
     },
     {
       "idx": 17,
       "detector_phase_type": "brine_dryout",
-      "vlm_phase_type": "stable",
+      "vlm_phase_type": "brine_dryout",
       "confidence": 0.712,
-      "spatial_description": "uniform across all regions",
+      "spatial_description": "central region",
       "completeness_pct": 40.0,
-      "reason": "OPENAI: Progressive brightening indicates brine evaporation with air filling the pores. | ANTHROPIC: Mean brightness change of +1.2 out of 255 (0.47%) with change score 0.039 indicates negligible variation; frames show consistent grey porous matrix with bright brine-filled pores throughout the transition window, no progressive brightening or darkening indicative of active phase change.",
+      "reason": "OPENAI: Progressive brightening indicates brine evaporation in the central region. | ANTHROPIC: Brightness change of +1.2 (0.039 change score) is negligible instrumental noise; no visible progression from grey to white or emergence of dark precipitate across the 1.1 s transition window.",
       "start_frame": 209,
       "end_frame": 220,
       "start_ms": 20900.0,
@@ -319,7 +319,7 @@
       "duration_ms": 1100.0,
       "brightness_delta": 1.1715756795791776,
       "change_score": 0.039052522652639254,
-      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_w_m2n7qk/sheets/phase_event_0017.jpg"
+      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_l1rcmu9p/sheets/phase_event_0017.jpg"
     },
     {
       "idx": 18,
@@ -328,7 +328,7 @@
       "confidence": 0.69,
       "spatial_description": "entire field of view",
       "completeness_pct": 42.5,
-      "reason": "OPENAI: Dark spots are emerging in the central region, indicating salt crystallization. | ANTHROPIC: Minimal brightness change (-1.0 over 0.7s, score 0.034) with stable grey pore structure across all frames indicates no significant phase transition; detector label contradicted by negligible darkening and absence of visible salt crystals or drying fronts.",
+      "reason": "OPENAI: Dark spots emerge in the central region, indicating salt crystallization. | ANTHROPIC: Brightness change of -1.0 (0.034 change score) over 8 frames is negligible and within instrumental noise; no visible darkening or brightening patterns consistent with salt precipitation or brine dry-out.",
       "start_frame": 229,
       "end_frame": 236,
       "start_ms": 22900.0,
@@ -336,16 +336,16 @@
       "duration_ms": 700.0,
       "brightness_delta": -1.020093344690025,
       "change_score": 0.034003111489667504,
-      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_w_m2n7qk/sheets/phase_event_0018.jpg"
+      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_l1rcmu9p/sheets/phase_event_0018.jpg"
     },
     {
       "idx": 19,
       "detector_phase_type": "mixed",
       "vlm_phase_type": "stable",
       "confidence": 0.69,
-      "spatial_description": "uniform across all pores",
+      "spatial_description": "whole field of view",
       "completeness_pct": 30.0,
-      "reason": "OPENAI: Both brightening and dark spots are visible, indicating simultaneous brine dry-out and salt precipitation. | ANTHROPIC: Brightness increase of only +1.7 (0.67% of range) over 1.4s with change score 0.057 indicates normal experimental noise rather than genuine phase transition; no visible darkening (salt) or progressive whitening (dryout) observed across 15-frame sequence.",
+      "reason": "OPENAI: Both brightening and dark spots are visible, indicating simultaneous brine dry-out and salt precipitation. | ANTHROPIC: Minimal brightness change (+1.7/255, change score 0.057) with no visible darkening or progressive brightening pattern across the 15-frame transition window indicates no significant phase transition is occurring.",
       "start_frame": 241,
       "end_frame": 255,
       "start_ms": 24100.0,
@@ -353,16 +353,16 @@
       "duration_ms": 1400.0,
       "brightness_delta": 1.7058495709438262,
       "change_score": 0.05686165236479421,
-      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_w_m2n7qk/sheets/phase_event_0019.jpg"
+      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_l1rcmu9p/sheets/phase_event_0019.jpg"
     },
     {
       "idx": 20,
       "detector_phase_type": "salt_precipitation",
       "vlm_phase_type": "stable",
       "confidence": 0.69,
-      "spatial_description": "whole sample uniform",
-      "completeness_pct": 35.0,
-      "reason": "OPENAI: Dark spots are emerging in the central region, indicating salt crystallization. | ANTHROPIC: Minimal brightness change (-2.0 units, -1.1%) with very low change score (0.067) indicates no significant phase transition; sample remains stable with consistent brine-filled grey appearance throughout.",
+      "spatial_description": "entire frame; upper region with white precipitate band",
+      "completeness_pct": 37.5,
+      "reason": "OPENAI: Dark spots are emerging in the central region, indicating salt crystallization. | ANTHROPIC: Minimal brightness change (-2.0, change score 0.067) with no visible darkening or brightening progression across transition frames indicates negligible phase transition activity; white precipitate band remains visually consistent throughout.",
       "start_frame": 258,
       "end_frame": 272,
       "start_ms": 25800.0,
@@ -370,16 +370,16 @@
       "duration_ms": 1400.0,
       "brightness_delta": -2.0007608448241285,
       "change_score": 0.06669202816080429,
-      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_w_m2n7qk/sheets/phase_event_0020.jpg"
+      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_l1rcmu9p/sheets/phase_event_0020.jpg"
     },
     {
       "idx": 21,
       "detector_phase_type": "brine_dryout",
       "vlm_phase_type": "brine_dryout",
-      "confidence": 0.712,
+      "confidence": 0.675,
       "spatial_description": "central region",
-      "completeness_pct": 40.0,
-      "reason": "OPENAI: Progressive brightening in the central region indicates brine evaporation. | ANTHROPIC: Brightness increase of +1.8 (\u0394 +1.0%) with very low change score (0.061) indicates minimal visual evolution; the white brine-filled region shows no progressive brightening characteristic of dryout, and no dark spots emerge suggesting precipitation\u2014system remains in steady state.",
+      "completeness_pct": 42.5,
+      "reason": "OPENAI: Progressive brightening indicates brine evaporation and air filling the pores. | ANTHROPIC: Minimal brightness change (+1.8 over 0.4s) with very low change score (0.061) indicates negligible phase transition; the brine-filled regions remain consistently grey with no visible darkening (salt) or substantial brightening (dry-out) across the 5-frame window.",
       "start_frame": 274,
       "end_frame": 278,
       "start_ms": 27400.0,
@@ -387,16 +387,16 @@
       "duration_ms": 400.0,
       "brightness_delta": 1.8323355198652962,
       "change_score": 0.06107785066217654,
-      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_w_m2n7qk/sheets/phase_event_0021.jpg"
+      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_l1rcmu9p/sheets/phase_event_0021.jpg"
     },
     {
       "idx": 22,
       "detector_phase_type": "mixed",
       "vlm_phase_type": "stable",
       "confidence": 0.712,
-      "spatial_description": "entire frame",
+      "spatial_description": "uniform across all regions",
       "completeness_pct": 30.0,
-      "reason": "ANTHROPIC: Brightness change of only +0.6/255 (0.022 change score) with no visible darkening or brightening patterns across 18 frames indicates negligible phase transition activity. | OPENAI: Both brightening and dark spots are visible, indicating simultaneous brine dry-out and salt precipitation.",
+      "reason": "OPENAI: Both brightening and dark spots are visible, indicating simultaneous brine dry-out and salt precipitation. | ANTHROPIC: Negligible brightness change (+0.6/255, change score 0.022) and visually identical frames across the transition window indicate no significant phase transition is occurring.",
       "start_frame": 280,
       "end_frame": 297,
       "start_ms": 28000.0,
@@ -404,16 +404,16 @@
       "duration_ms": 1700.0,
       "brightness_delta": 0.6492896316641179,
       "change_score": 0.021642987722137262,
-      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_w_m2n7qk/sheets/phase_event_0022.jpg"
+      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_l1rcmu9p/sheets/phase_event_0022.jpg"
     },
     {
       "idx": 23,
       "detector_phase_type": "salt_precipitation",
       "vlm_phase_type": "stable",
       "confidence": 0.69,
-      "spatial_description": "entire field of view",
-      "completeness_pct": 42.5,
-      "reason": "OPENAI: Dark spots emerge in the central region, indicating salt crystallization. | ANTHROPIC: Minimal brightness change (-2.2/255) with very low change score (0.074) indicates negligible phase transition; pore structure and texture remain visually consistent across the 9-frame window despite salt_precipitation label.",
+      "spatial_description": "uniform across all regions",
+      "completeness_pct": 37.5,
+      "reason": "OPENAI: Dark spots emerge in the central region indicating salt crystallization. | ANTHROPIC: Minimal brightness change (-2.2/255, only 0.9% decrease) with no visible darkening spots or whitening progression across transition frames indicates negligible phase change activity.",
       "start_frame": 299,
       "end_frame": 307,
       "start_ms": 29900.0,
@@ -421,16 +421,16 @@
       "duration_ms": 800.0,
       "brightness_delta": -2.2198258528748056,
       "change_score": 0.07399419509582686,
-      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_w_m2n7qk/sheets/phase_event_0023.jpg"
+      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_l1rcmu9p/sheets/phase_event_0023.jpg"
     },
     {
       "idx": 24,
       "detector_phase_type": "brine_dryout",
-      "vlm_phase_type": "stable",
-      "confidence": 0.712,
-      "spatial_description": "entire field of view",
-      "completeness_pct": 35.0,
-      "reason": "ANTHROPIC: Brightness change of only +1.0 over 0.3s with change score 0.032 is within image noise; no visible progressive brightening or darkening across the transition window frames. | OPENAI: Progressive brightening in the central region indicates brine evaporation.",
+      "vlm_phase_type": "brine_dryout",
+      "confidence": 0.637,
+      "spatial_description": "central region",
+      "completeness_pct": 40.0,
+      "reason": "OPENAI: Progressive brightening in the central region indicates brine evaporation. | ANTHROPIC: Brightness increase of only +1.0 over 0.3s with change score of 0.032 is within noise levels; no visual darkening (salt precipitation) or progressive whitening (brine dryout) evident across transition frames.",
       "start_frame": 309,
       "end_frame": 312,
       "start_ms": 30900.0,
@@ -438,16 +438,16 @@
       "duration_ms": 300.0,
       "brightness_delta": 0.9515378013685734,
       "change_score": 0.03171792671228578,
-      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_w_m2n7qk/sheets/phase_event_0024.jpg"
+      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_l1rcmu9p/sheets/phase_event_0024.jpg"
     },
     {
       "idx": 25,
       "detector_phase_type": "salt_precipitation",
       "vlm_phase_type": "stable",
       "confidence": 0.69,
-      "spatial_description": "entire porous medium, upper-left brine interface region",
-      "completeness_pct": 37.5,
-      "reason": "ANTHROPIC: Minimal brightness change (-1.6/255, -0.9%) with very low change score (0.054) indicates no significant phase transition; the system remains in stable state with static brine-air interface. | OPENAI: Dark spots indicating salt precipitation are emerging in the central region, with a noticeable darkening trend.",
+      "spatial_description": "entire field of view",
+      "completeness_pct": 40.0,
+      "reason": "OPENAI: Dark spots emerge in the central region, indicating salt crystallization. | ANTHROPIC: Minimal brightness change (\u22121.6/255, \u22480.6%), very low change score (0.054), and visually uniform frames across transition window indicate no significant phase transition is occurring.",
       "start_frame": 315,
       "end_frame": 320,
       "start_ms": 31500.0,
@@ -455,7 +455,7 @@
       "duration_ms": 500.0,
       "brightness_delta": -1.607637396732315,
       "change_score": 0.0535879132244105,
-      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_w_m2n7qk/sheets/phase_event_0025.jpg"
+      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_l1rcmu9p/sheets/phase_event_0025.jpg"
     },
     {
       "idx": 26,
@@ -463,8 +463,8 @@
       "vlm_phase_type": "stable",
       "confidence": 0.69,
       "spatial_description": "entire field of view",
-      "completeness_pct": 35.0,
-      "reason": "OPENAI: Progressive brightening in the central region indicates brine evaporation. | ANTHROPIC: Brightness change of +0.7 (0.4% of scale) with change score 0.022 over 0.2s is within noise; no visual evidence of brine evaporation darkening or salt precipitation darkening across the contact sheet.",
+      "completeness_pct": 30.0,
+      "reason": "OPENAI: Progressive brightening indicates brine evaporation in the central region. | ANTHROPIC: Negligible brightness change (+0.7/255, \u0394\u22480.3%), no visible darkening from salt precipitation, and no progressive grey-to-white transition indicating brine dryout; detector label contradicted by minimal change score (0.022) and stable visual appearance across all frames.",
       "start_frame": 322,
       "end_frame": 324,
       "start_ms": 32200.000000000004,
@@ -472,16 +472,16 @@
       "duration_ms": 199.99999999999636,
       "brightness_delta": 0.6519743032930307,
       "change_score": 0.02173247677643436,
-      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_w_m2n7qk/sheets/phase_event_0026.jpg"
+      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_l1rcmu9p/sheets/phase_event_0026.jpg"
     },
     {
       "idx": 27,
       "detector_phase_type": "salt_precipitation",
       "vlm_phase_type": "stable",
       "confidence": 0.69,
-      "spatial_description": "entire field of view",
-      "completeness_pct": 30.0,
-      "reason": "OPENAI: Dark spots emerge in the central region, indicating salt crystallization. | ANTHROPIC: Negligible brightness change (-0.5 on 255 scale, \u0394=-0.2%), minimal change score (0.017), and visual inspection shows no discernible darkening spots, phase boundary progression, or crystallisation features across the transition window\u2014detector label appears incorrect.",
+      "spatial_description": "entire image domain",
+      "completeness_pct": 40.0,
+      "reason": "OPENAI: Dark spots emerge in the central region, indicating salt crystallization. | ANTHROPIC: Brightness change of only -0.5 (0.3% of range) with negligible change score (0.017) indicates no meaningful phase transition; image remains stable with white precipitate pattern already established in pores.",
       "start_frame": 326,
       "end_frame": 329,
       "start_ms": 32600.0,
@@ -489,7 +489,7 @@
       "duration_ms": 300.0,
       "brightness_delta": -0.5058349732099998,
       "change_score": 0.01686116577366666,
-      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_w_m2n7qk/sheets/phase_event_0027.jpg"
+      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_l1rcmu9p/sheets/phase_event_0027.jpg"
     },
     {
       "idx": 28,
@@ -498,7 +498,7 @@
       "confidence": 0.712,
       "spatial_description": "central region",
       "completeness_pct": 40.0,
-      "reason": "ANTHROPIC: Mean brightness change of +1.7 (0.057 change score) is negligible instrument noise; no visual progression of brightening, darkening, or crystallization visible across any frames or regions. | OPENAI: Progressive brightening indicates brine evaporation in the central region.",
+      "reason": "OPENAI: Progressive brightening in the central region indicates brine evaporation. | ANTHROPIC: Mean brightness change of only +1.7 (0.057 change score) over 0.7 s with visually indistinguishable frames indicates no significant phase transition\u2014brine remains uniformly brine-filled with no observable dryout or salt precipitation.",
       "start_frame": 331,
       "end_frame": 338,
       "start_ms": 33100.0,
@@ -506,16 +506,16 @@
       "duration_ms": 700.0,
       "brightness_delta": 1.7208465996907591,
       "change_score": 0.057361553323025304,
-      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_w_m2n7qk/sheets/phase_event_0028.jpg"
+      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_l1rcmu9p/sheets/phase_event_0028.jpg"
     },
     {
       "idx": 29,
       "detector_phase_type": "mixed",
       "vlm_phase_type": "stable",
       "confidence": 0.69,
-      "spatial_description": "uniform across all regions",
-      "completeness_pct": 30.0,
-      "reason": "OPENAI: Both brightening and darkening are observed, indicating simultaneous brine dry-out and salt precipitation. | ANTHROPIC: Minimal brightness change (\u22121.5/255, only 0.6% decrease) with no visible darkening or brightening patterns across transition frames indicates the system is in equilibrium with no active phase transition occurring.",
+      "spatial_description": "entire field of view",
+      "completeness_pct": 32.5,
+      "reason": "OPENAI: Both brightening and darkening are observed, indicating simultaneous brine dry-out and salt precipitation. | ANTHROPIC: Minimal brightness change (-1.5/255, <1%) with no visible darkening or brightening fronts; white precipitate region remains constant across all frames indicating no active phase transition.",
       "start_frame": 343,
       "end_frame": 357,
       "start_ms": 34300.0,
@@ -523,16 +523,16 @@
       "duration_ms": 1400.0,
       "brightness_delta": -1.4698329025975738,
       "change_score": 0.04899443008658579,
-      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_w_m2n7qk/sheets/phase_event_0029.jpg"
+      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_l1rcmu9p/sheets/phase_event_0029.jpg"
     },
     {
       "idx": 30,
       "detector_phase_type": "brine_dryout",
-      "vlm_phase_type": "brine_dryout",
-      "confidence": 0.675,
-      "spatial_description": "central region",
+      "vlm_phase_type": "stable",
+      "confidence": 0.69,
+      "spatial_description": "entire field of view",
       "completeness_pct": 40.0,
-      "reason": "OPENAI: Progressive brightening observed in the central region over multiple frames. | ANTHROPIC: Brightness change of +1.4 (0.55% increase) with change score 0.048 is within noise floor; no progressive brightening or darkening visible across transition frames; visual inspection shows stable grey-to-white brine-air interface with no temporal evolution.",
+      "reason": "ANTHROPIC: Brightness change of only +1.4 (0.55% increase) over 0.5s with change score of 0.048 is below instrumental noise threshold; no observable visual brightening or darkening in contact sheet frames despite brine_dryout label. | OPENAI: Progressive brightening in the central region indicates brine evaporation.",
       "start_frame": 360,
       "end_frame": 365,
       "start_ms": 36000.0,
@@ -540,7 +540,7 @@
       "duration_ms": 500.0,
       "brightness_delta": 1.4482923515938069,
       "change_score": 0.04827641171979356,
-      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_w_m2n7qk/sheets/phase_event_0030.jpg"
+      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_l1rcmu9p/sheets/phase_event_0030.jpg"
     },
     {
       "idx": 31,
@@ -548,8 +548,8 @@
       "vlm_phase_type": "salt_precipitation",
       "confidence": 0.81,
       "spatial_description": "central region",
-      "completeness_pct": 49.0,
-      "reason": "OPENAI: Dark spots emerge in the central region, indicating salt crystallization. | ANTHROPIC: Darkening trend with modest brightness decrease (\u22123.9) and low change score (0.132) is consistent with early-stage salt precipitation forming dark crystalline patches, though transition remains incomplete over the 1.2 s window.",
+      "completeness_pct": 52.5,
+      "reason": "OPENAI: Dark spots emerge in the central region, indicating salt crystallization. | ANTHROPIC: Detector confirms darkening trend (\u0394 brightness \u22123.9) consistent with salt crystal formation; however, low change score (0.132) and brief duration (1.2 s) suggest early-stage precipitation with minimal spatial extent.",
       "start_frame": 368,
       "end_frame": 380,
       "start_ms": 36800.0,
@@ -557,7 +557,7 @@
       "duration_ms": 1200.0,
       "brightness_delta": -3.9479698698912387,
       "change_score": 0.13159899566304128,
-      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_w_m2n7qk/sheets/phase_event_0031.jpg"
+      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_l1rcmu9p/sheets/phase_event_0031.jpg"
     },
     {
       "idx": 32,
@@ -565,8 +565,8 @@
       "vlm_phase_type": "brine_dryout",
       "confidence": 0.712,
       "spatial_description": "central region",
-      "completeness_pct": 40.0,
-      "reason": "OPENAI: Progressive brightening in the central region indicates brine evaporation. | ANTHROPIC: Brightness increase of only +4.2 (2.4% of range) over 0.7s with change score 0.139 is within instrumental noise; no visible darkening, brightening progression, or crystalline texture changes across all three frame rows\u2014system remains in equilibrium state.",
+      "completeness_pct": 45.0,
+      "reason": "OPENAI: Progressive brightening over multiple frames indicates brine evaporation. | ANTHROPIC: Brightness increase of only +4.2 (2.4% of dynamic range) with change score 0.139 over 0.7s indicates negligible optical variation consistent with experimental noise rather than active brine dry-out or salt precipitation.",
       "start_frame": 382,
       "end_frame": 389,
       "start_ms": 38200.0,
@@ -574,16 +574,16 @@
       "duration_ms": 700.0,
       "brightness_delta": 4.169322446782246,
       "change_score": 0.13897741489274154,
-      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_w_m2n7qk/sheets/phase_event_0032.jpg"
+      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_l1rcmu9p/sheets/phase_event_0032.jpg"
     },
     {
       "idx": 33,
       "detector_phase_type": "salt_precipitation",
       "vlm_phase_type": "stable",
       "confidence": 0.69,
-      "spatial_description": "entire field of view, upper-left brine pocket region",
-      "completeness_pct": 42.5,
-      "reason": "OPENAI: Dark spots emerge in the central region, indicating salt crystallization. | ANTHROPIC: Negligible brightness change (-1.1/255, 0.4% delta) and very low change score (0.037) with no visible darkening or brightening across the 6-frame transition window indicate no significant phase transition is occurring.",
+      "spatial_description": "entire core cross-section",
+      "completeness_pct": 45.0,
+      "reason": "OPENAI: Dark spots are emerging in the central region, indicating salt crystallization. | ANTHROPIC: Negligible brightness change (-1.1/255, 0.4%), no visible darkening or brightening patterns, and extremely low change score (0.037) indicate stable brine-saturated pores with no active phase transition.",
       "start_frame": 391,
       "end_frame": 396,
       "start_ms": 39100.0,
@@ -591,16 +591,16 @@
       "duration_ms": 500.0,
       "brightness_delta": -1.1138789679739602,
       "change_score": 0.03712929893246534,
-      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_w_m2n7qk/sheets/phase_event_0033.jpg"
+      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_l1rcmu9p/sheets/phase_event_0033.jpg"
     },
     {
       "idx": 34,
       "detector_phase_type": "brine_dryout",
       "vlm_phase_type": "stable",
       "confidence": 0.69,
-      "spatial_description": "uniform across all regions",
+      "spatial_description": "entire field of view",
       "completeness_pct": 40.0,
-      "reason": "OPENAI: Progressive brightening in the central region indicates brine evaporation. | ANTHROPIC: Brightness change of +1.3 (0.5% of full scale) with change score 0.045 is below detectability threshold; frames show consistent bright pore structure with no visible progressive darkening (salt) or additional brightening (dryout) across the 1.1s transition window.",
+      "reason": "OPENAI: Progressive brightening indicates brine evaporation and air filling the pores. | ANTHROPIC: Mean brightness change of only +1.3 (0.5% of full range) with change score 0.045 indicates negligible phase transition activity; frames appear visually identical across all three rows with consistent brine-saturated state throughout the 1.1 s window.",
       "start_frame": 398,
       "end_frame": 409,
       "start_ms": 39800.0,
@@ -608,16 +608,16 @@
       "duration_ms": 1100.0,
       "brightness_delta": 1.3352592244660855,
       "change_score": 0.04450864081553618,
-      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_w_m2n7qk/sheets/phase_event_0034.jpg"
+      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_l1rcmu9p/sheets/phase_event_0034.jpg"
     },
     {
       "idx": 35,
       "detector_phase_type": "salt_precipitation",
-      "vlm_phase_type": "salt_precipitation",
-      "confidence": 0.675,
-      "spatial_description": "central region",
-      "completeness_pct": 40.0,
-      "reason": "OPENAI: Dark spots emerge in the central region, indicating salt crystallization. | ANTHROPIC: Brightness change of only -1.1 (0.6% of range) with change score 0.037 over 0.4s indicates negligible phase transition activity; visual inspection shows no detectable darkening spots or brightening regions characteristic of salt precipitation or brine dry-out.",
+      "vlm_phase_type": "stable",
+      "confidence": 0.69,
+      "spatial_description": "entire field of view",
+      "completeness_pct": 35.0,
+      "reason": "OPENAI: Dark spots emerge in the central region, indicating salt crystallization. | ANTHROPIC: Minimal brightness change (-1.1 \u0394, change score 0.037) with no visible darkening patterns or emerging dark spots characteristic of salt precipitation; all frames show consistent grey brine-filled regions and stable white air-filled meniscus.",
       "start_frame": 411,
       "end_frame": 415,
       "start_ms": 41100.0,
@@ -625,16 +625,16 @@
       "duration_ms": 400.0,
       "brightness_delta": -1.097474492001595,
       "change_score": 0.03658248306671984,
-      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_w_m2n7qk/sheets/phase_event_0035.jpg"
+      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_l1rcmu9p/sheets/phase_event_0035.jpg"
     },
     {
       "idx": 36,
       "detector_phase_type": "brine_dryout",
       "vlm_phase_type": "stable",
       "confidence": 0.712,
-      "spatial_description": "entire core cross-section",
-      "completeness_pct": 40.0,
-      "reason": "ANTHROPIC: Brightness delta of +1.8 (0.7% change) with change score 0.060 indicates no significant phase transition; the brine-filled pores remain grey and stable throughout all frames with minimal noise-level fluctuation. | OPENAI: Progressive brightening indicates brine evaporation in the central region.",
+      "spatial_description": "entire field of view",
+      "completeness_pct": 35.0,
+      "reason": "OPENAI: Progressive brightening in the central region indicates brine evaporation. | ANTHROPIC: Mean brightness change of only +1.8 over 0.6 s with change score of 0.060 is negligible; frames show consistent grey brine-filled pores with white crystalline features already present, indicating no active phase transition occurring.",
       "start_frame": 417,
       "end_frame": 423,
       "start_ms": 41700.0,
@@ -642,7 +642,7 @@
       "duration_ms": 600.0,
       "brightness_delta": 1.794915739699178,
       "change_score": 0.05983052465663927,
-      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_w_m2n7qk/sheets/phase_event_0036.jpg"
+      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_l1rcmu9p/sheets/phase_event_0036.jpg"
     },
     {
       "idx": 37,
@@ -651,7 +651,7 @@
       "confidence": 0.69,
       "spatial_description": "entire field of view",
       "completeness_pct": 35.0,
-      "reason": "ANTHROPIC: Minimal brightness change (-1.3/255, change score 0.043) with no visible darkening or brightening patterns; pore structure remains consistent across all frames with no emergence of dark salt crystals or progressive brine dryout. | OPENAI: Both brightening and darkening are observed, indicating simultaneous brine dry-out and salt precipitation.",
+      "reason": "OPENAI: Both brightening and darkening are observed, indicating simultaneous brine dry-out and salt precipitation. | ANTHROPIC: Minimal brightness change (-1.3 over 1.6 s, change score 0.043) with no visible dark spots, progressive whitening, or texture alterations across top, middle, or bottom rows indicates no active phase transition.",
       "start_frame": 425,
       "end_frame": 441,
       "start_ms": 42500.0,
@@ -659,16 +659,16 @@
       "duration_ms": 1600.0,
       "brightness_delta": -1.2900015296193885,
       "change_score": 0.04300005098731295,
-      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_w_m2n7qk/sheets/phase_event_0037.jpg"
+      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_l1rcmu9p/sheets/phase_event_0037.jpg"
     },
     {
       "idx": 38,
       "detector_phase_type": "salt_precipitation",
       "vlm_phase_type": "stable",
       "confidence": 0.69,
-      "spatial_description": "pore region (lower-left quadrant of sample)",
-      "completeness_pct": 42.5,
-      "reason": "ANTHROPIC: Brightness change of -0.4 over 0.3 s with change score of 0.014 is within noise floor; no visible darkening or brightening progression across transition frames to confirm salt precipitation or brine dryout. | OPENAI: Dark spots emerge in the central region, indicating salt crystallization.",
+      "spatial_description": "entire field of view, uniform porous media",
+      "completeness_pct": 40.0,
+      "reason": "OPENAI: Dark spots emerge in the central region, indicating salt crystallization. | ANTHROPIC: Brightness change of -0.4 (\u0394 = -0.4, change score 0.014) is negligible and within noise; no visible darkening or brightening patterns characteristic of salt precipitation or brine dry-out.",
       "start_frame": 443,
       "end_frame": 446,
       "start_ms": 44300.0,
@@ -676,16 +676,16 @@
       "duration_ms": 300.0,
       "brightness_delta": -0.4153261248672493,
       "change_score": 0.013844204162241643,
-      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_w_m2n7qk/sheets/phase_event_0038.jpg"
+      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_l1rcmu9p/sheets/phase_event_0038.jpg"
     },
     {
       "idx": 39,
       "detector_phase_type": "brine_dryout",
       "vlm_phase_type": "stable",
-      "confidence": 0.712,
-      "spatial_description": "entire field of view",
+      "confidence": 0.69,
+      "spatial_description": "entire core section",
       "completeness_pct": 15.0,
-      "reason": "OPENAI: Progressive brightening indicates brine evaporation in the central region. | ANTHROPIC: Brightness change of +0.3 (0.17% of scale) with change score 0.010 over 0.3s is negligible instrument noise, not a phase transition; the white brine-filled pores and grey rock matrix show no brightening or darkening pattern characteristic of dryout or precipitation.",
+      "reason": "OPENAI: Progressive brightening in the central region indicates brine evaporation. | ANTHROPIC: Brightness change of +0.3 (0.17% of dynamic range) over 0.3s with change score 0.010 is within noise; no progressive brightening or darkening visible across transition frames\u2014brine-filled pores remain consistently grey.",
       "start_frame": 449,
       "end_frame": 452,
       "start_ms": 44900.0,
@@ -693,16 +693,16 @@
       "duration_ms": 300.0,
       "brightness_delta": 0.3115899312732324,
       "change_score": 0.01038633104244108,
-      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_w_m2n7qk/sheets/phase_event_0039.jpg"
+      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_l1rcmu9p/sheets/phase_event_0039.jpg"
     },
     {
       "idx": 40,
       "detector_phase_type": "salt_precipitation",
-      "vlm_phase_type": "stable",
-      "confidence": 0.69,
-      "spatial_description": "entire field of view",
-      "completeness_pct": 40.0,
-      "reason": "ANTHROPIC: Brightness change of -0.4 (178.5\u2192178.1) with change score 0.012 over 0.2s is within noise; no visible dark precipitation spots or progressive brightening observed across transition frames. | OPENAI: Dark spots appear in the central region, indicating salt crystallization.",
+      "vlm_phase_type": "salt_precipitation",
+      "confidence": 0.675,
+      "spatial_description": "central region",
+      "completeness_pct": 42.5,
+      "reason": "OPENAI: Dark spots emerge in the central region, indicating salt crystallization. | ANTHROPIC: Minimal brightness change (-0.4 over 3 frames, change score 0.012) with no visible darkening or brightening patterns; brine pool and pore geometry remain visually unchanged, indicating detector false positive.",
       "start_frame": 455,
       "end_frame": 457,
       "start_ms": 45500.0,
@@ -710,16 +710,16 @@
       "duration_ms": 200.0,
       "brightness_delta": -0.35629390311768816,
       "change_score": 0.011876463437256271,
-      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_w_m2n7qk/sheets/phase_event_0040.jpg"
+      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_l1rcmu9p/sheets/phase_event_0040.jpg"
     },
     {
       "idx": 41,
       "detector_phase_type": "brine_dryout",
       "vlm_phase_type": "stable",
       "confidence": 0.69,
-      "spatial_description": "entire sample domain",
+      "spatial_description": "entire field of view",
       "completeness_pct": 40.0,
-      "reason": "OPENAI: Progressive brightening in the central region indicates brine evaporation. | ANTHROPIC: Minimal brightness change (+0.8/255, \u0394=0.025) with no visible progressive darkening or brightening across transition frames; brine-filled grey pores and bright air-filled regions remain visually consistent throughout the window.",
+      "reason": "OPENAI: Progressive brightening in the central region indicates brine evaporation. | ANTHROPIC: Brightness change of +0.8 (0.3% of dynamic range) with change score 0.025 is within noise floor; no visible progressive brightening, darkening, or crystalline precipitation across the 4-frame transition window.",
       "start_frame": 459,
       "end_frame": 462,
       "start_ms": 45900.0,
@@ -727,16 +727,16 @@
       "duration_ms": 300.0,
       "brightness_delta": 0.7570267196038571,
       "change_score": 0.02523422398679524,
-      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_w_m2n7qk/sheets/phase_event_0041.jpg"
+      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_l1rcmu9p/sheets/phase_event_0041.jpg"
     },
     {
       "idx": 42,
       "detector_phase_type": "salt_precipitation",
-      "vlm_phase_type": "stable",
-      "confidence": 0.69,
-      "spatial_description": "entire porous media core",
+      "vlm_phase_type": "salt_precipitation",
+      "confidence": 0.712,
+      "spatial_description": "central region",
       "completeness_pct": 40.0,
-      "reason": "ANTHROPIC: Minimal brightness change (-0.3/255, <0.2%) and very low change score (0.010) indicate no meaningful phase transition despite detector label; white precipitate region remains stable across all transition frames. | OPENAI: Dark spots appear in the central region, indicating salt crystallization.",
+      "reason": "ANTHROPIC: Negligible brightness change (-0.3/255, \u0394=-0.18%) and very low change score (0.010) indicate no meaningful phase transition despite initial salt_precipitation label. | OPENAI: Dark spots indicating salt precipitation are visible in the central region with a slight decrease in brightness.",
       "start_frame": 465,
       "end_frame": 467,
       "start_ms": 46500.0,
@@ -744,16 +744,16 @@
       "duration_ms": 200.0,
       "brightness_delta": -0.2885043210726792,
       "change_score": 0.00961681070242264,
-      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_w_m2n7qk/sheets/phase_event_0042.jpg"
+      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_l1rcmu9p/sheets/phase_event_0042.jpg"
     },
     {
       "idx": 43,
       "detector_phase_type": "salt_precipitation",
       "vlm_phase_type": "stable",
-      "confidence": 0.69,
-      "spatial_description": "entire field of view, uniform across all regions",
-      "completeness_pct": 32.5,
-      "reason": "OPENAI: Dark spots emerge in the central region, indicating salt crystallization. | ANTHROPIC: Brightness change of only -0.6 with change score 0.020 indicates negligible phase transition; the pore structure and brine distribution remain visually consistent across all frames with no darkening patches (salt) or brightening (dryout) evident.",
+      "confidence": 0.712,
+      "spatial_description": "entire sample region",
+      "completeness_pct": 30.0,
+      "reason": "OPENAI: Dark spots appear in the central region, indicating salt crystallization. | ANTHROPIC: Negligible brightness change (-0.6/255, change score 0.020) and visually identical frames across the transition window indicate no significant phase transition is occurring.",
       "start_frame": 477,
       "end_frame": 482,
       "start_ms": 47700.0,
@@ -761,7 +761,7 @@
       "duration_ms": 500.0,
       "brightness_delta": -0.5890998719561082,
       "change_score": 0.019636662398536942,
-      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_w_m2n7qk/sheets/phase_event_0043.jpg"
+      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_l1rcmu9p/sheets/phase_event_0043.jpg"
     },
     {
       "idx": 44,
@@ -770,7 +770,7 @@
       "confidence": 0.835,
       "spatial_description": "central region",
       "completeness_pct": 67.5,
-      "reason": "OPENAI: Progressive brightening indicates brine evaporation and air filling the pores. | ANTHROPIC: Progressive brightening across 13 frames with +12.3 brightness increase indicates early-stage brine evaporation and air infiltration, but change magnitude and spatial extent suggest partial rather than complete dryout event.",
+      "reason": "OPENAI: Progressive brightening in the central region indicates brine evaporation. | ANTHROPIC: Steady progressive brightening (+12.3 brightness units over 1.2s) consistent with brine evaporation and air invasion into pores, though the transition remains incomplete within the observation window.",
       "start_frame": 492,
       "end_frame": 504,
       "start_ms": 49200.0,
@@ -778,16 +778,16 @@
       "duration_ms": 1200.0,
       "brightness_delta": 12.316182158452676,
       "change_score": 0.41053940528175586,
-      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_w_m2n7qk/sheets/phase_event_0044.jpg"
+      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_l1rcmu9p/sheets/phase_event_0044.jpg"
     },
     {
       "idx": 45,
       "detector_phase_type": "salt_precipitation",
       "vlm_phase_type": "stable",
-      "confidence": 0.637,
+      "confidence": 0.69,
       "spatial_description": "entire field of view",
       "completeness_pct": 35.0,
-      "reason": "ANTHROPIC: Brightness change of -1.1 (0.036 change score) is below noise threshold; no visible darkening or brightening patterns consistent with salt precipitation or brine dry-out across the 0.5s transition window. | OPENAI: Dark spots are emerging in the central region, indicating salt crystallization.",
+      "reason": "OPENAI: Dark spots are emerging in the upper-right quadrant, indicating salt crystallization. | ANTHROPIC: Negligible brightness change (-1.1/255, -0.6%) and very low change score (0.036) indicate no significant phase transition despite initial salt_precipitation label.",
       "start_frame": 506,
       "end_frame": 511,
       "start_ms": 50600.0,
@@ -795,16 +795,16 @@
       "duration_ms": 500.0,
       "brightness_delta": -1.0803685234330374,
       "change_score": 0.03601228411443458,
-      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_w_m2n7qk/sheets/phase_event_0045.jpg"
+      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_l1rcmu9p/sheets/phase_event_0045.jpg"
     },
     {
       "idx": 46,
       "detector_phase_type": "brine_dryout",
       "vlm_phase_type": "stable",
       "confidence": 0.712,
-      "spatial_description": "entire core cross-section",
-      "completeness_pct": 40.0,
-      "reason": "OPENAI: Progressive brightening in the central region indicates brine evaporation. | ANTHROPIC: Brightness change of +0.6 (0.3% of range) over 0.3s with change score 0.020 is negligible noise; no visual darkening (salt) or progressive brightening (brine dryout) evident across transition frames.",
+      "spatial_description": "entire sample, uniform",
+      "completeness_pct": 30.0,
+      "reason": "OPENAI: Progressive brightening in the central region indicates brine evaporation. | ANTHROPIC: Brightness change of +0.6 (0.3% of 255-value range) with change score 0.020 is negligible; no visual evidence of progressive brightening or darkening across the 4-frame transition window.",
       "start_frame": 513,
       "end_frame": 516,
       "start_ms": 51300.0,
@@ -812,16 +812,16 @@
       "duration_ms": 300.0,
       "brightness_delta": 0.606886068368766,
       "change_score": 0.0202295356122922,
-      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_w_m2n7qk/sheets/phase_event_0046.jpg"
+      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_l1rcmu9p/sheets/phase_event_0046.jpg"
     },
     {
       "idx": 47,
       "detector_phase_type": "brine_dryout",
       "vlm_phase_type": "stable",
       "confidence": 0.712,
-      "spatial_description": "uniform across entire core",
+      "spatial_description": "entire field of view",
       "completeness_pct": 35.0,
-      "reason": "ANTHROPIC: Brightness change of +0.9/255 (0.35%) over 7 frames is negligible and within noise; no visible darkening, whitening, or precipitation patterns across pre-, during-, or post-transition rows. | OPENAI: Progressive brightening indicates brine evaporation in the central region.",
+      "reason": "OPENAI: Progressive brightening in the central region indicates brine evaporation. | ANTHROPIC: Brightness change of +0.9 (0.35% of full range) with change score 0.029 indicates instrumental noise rather than genuine phase transition; no visual darkening (salt) or sustained whitening (dryout) evident across the 7-frame window.",
       "start_frame": 530,
       "end_frame": 536,
       "start_ms": 53000.0,
@@ -829,16 +829,16 @@
       "duration_ms": 600.0,
       "brightness_delta": 0.8771924033318328,
       "change_score": 0.02923974677772776,
-      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_w_m2n7qk/sheets/phase_event_0047.jpg"
+      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_l1rcmu9p/sheets/phase_event_0047.jpg"
     },
     {
       "idx": 48,
       "detector_phase_type": "salt_precipitation",
-      "vlm_phase_type": "salt_precipitation",
-      "confidence": 0.675,
-      "spatial_description": "central region",
+      "vlm_phase_type": "stable",
+      "confidence": 0.69,
+      "spatial_description": "entire sample field",
       "completeness_pct": 42.5,
-      "reason": "OPENAI: Dark spots emerge in the central region, indicating salt crystallization. | ANTHROPIC: Minimal brightness change (\u22122.4/255, 0.94% decrease) with no visible dark spots, localized darkening, or progressive whitening across the 1.1 s transition window indicates no significant phase transition occurring.",
+      "reason": "OPENAI: Dark spots emerge in the central region, indicating salt crystallization. | ANTHROPIC: Minimal brightness change (-2.4 units, 0.082 score) across 1.1s with no visible darkening patches or progressive brightening, indicating stable conditions without active phase transition.",
       "start_frame": 595,
       "end_frame": 606,
       "start_ms": 59500.0,
@@ -846,16 +846,16 @@
       "duration_ms": 1100.0,
       "brightness_delta": -2.447000917755787,
       "change_score": 0.08156669725852624,
-      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_w_m2n7qk/sheets/phase_event_0048.jpg"
+      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_l1rcmu9p/sheets/phase_event_0048.jpg"
     },
     {
       "idx": 49,
       "detector_phase_type": "brine_dryout",
-      "vlm_phase_type": "brine_dryout",
+      "vlm_phase_type": "stable",
       "confidence": 0.712,
-      "spatial_description": "central region",
+      "spatial_description": "uniform across all regions",
       "completeness_pct": 40.0,
-      "reason": "OPENAI: Progressive brightening in the central region indicates brine evaporation. | ANTHROPIC: Mean brightness change of only +2.0 (0.8% of full scale) over 0.8 s with change score 0.067 is below meaningful transition threshold; middle row shows no visible darkening (salt) or progressive whitening (dryout) relative to context rows.",
+      "reason": "OPENAI: Progressive brightening observed in the central region over multiple frames. | ANTHROPIC: Mean brightness change of +2.0/255 (0.8%) over 0.8s with change score 0.067 is below noise threshold; frames show consistent light grey appearance with no visible darkening (salt) or progressive brightening (dryout) patterns.",
       "start_frame": 609,
       "end_frame": 617,
       "start_ms": 60900.0,
@@ -863,16 +863,16 @@
       "duration_ms": 800.0,
       "brightness_delta": 2.002023585525791,
       "change_score": 0.06673411951752636,
-      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_w_m2n7qk/sheets/phase_event_0049.jpg"
+      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_l1rcmu9p/sheets/phase_event_0049.jpg"
     },
     {
       "idx": 50,
       "detector_phase_type": "salt_precipitation",
       "vlm_phase_type": "stable",
       "confidence": 0.69,
-      "spatial_description": "entire field of view",
-      "completeness_pct": 42.5,
-      "reason": "ANTHROPIC: Minimal brightness change (-0.9/255, -0.47%) with negligible change score (0.031) indicates no significant phase transition; detector label appears false positive despite salt_precipitation annotation. | OPENAI: Dark spots emerge in the central region, indicating salt crystallization.",
+      "spatial_description": "uniform across entire frame",
+      "completeness_pct": 35.0,
+      "reason": "OPENAI: Dark spots are emerging in the central region, indicating salt crystallization. | ANTHROPIC: Minimal brightness change (-0.9/255, only 0.031 change score) with no visible dark spots or white brightening progression indicates no significant phase transition occurring during this 0.7s window.",
       "start_frame": 624,
       "end_frame": 631,
       "start_ms": 62400.0,
@@ -880,16 +880,16 @@
       "duration_ms": 700.0,
       "brightness_delta": -0.9420929201653507,
       "change_score": 0.031403097338845026,
-      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_w_m2n7qk/sheets/phase_event_0050.jpg"
+      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_l1rcmu9p/sheets/phase_event_0050.jpg"
     },
     {
       "idx": 51,
       "detector_phase_type": "brine_dryout",
       "vlm_phase_type": "stable",
       "confidence": 0.69,
-      "spatial_description": "entire sample domain",
+      "spatial_description": "entire core cross-section",
       "completeness_pct": 40.0,
-      "reason": "ANTHROPIC: Mean brightness change of +1.1 (0.035 change score) is negligible; no visual brightening, darkening, or crystallization patterns detected across the 8-frame transition window. | OPENAI: Progressive brightening in the central region indicates brine evaporation.",
+      "reason": "OPENAI: Progressive brightening observed in the central region indicates brine evaporation. | ANTHROPIC: Mean brightness change of only +1.1 (0.4% of dynamic range) with change score of 0.035 indicates negligible variation; frames show consistent light grey appearance throughout the transition window with no visible darkening (salt precipitation) or progressive whitening (brine dryout).",
       "start_frame": 635,
       "end_frame": 642,
       "start_ms": 63500.0,
@@ -897,7 +897,7 @@
       "duration_ms": 700.0,
       "brightness_delta": 1.0567513358105032,
       "change_score": 0.035225044527016774,
-      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_w_m2n7qk/sheets/phase_event_0051.jpg"
+      "sheet_path": "/tmp/claude-501/phase_dry_salt_precipitation_l1rcmu9p/sheets/phase_event_0051.jpg"
     }
   ]
 }
